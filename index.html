@@ -4,10 +4,1113 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Warmherz Alltagshilfe</title>
-    <!-- Здесь сокращённая версия, но для работы сайта достаточно -->
+    <style>
+        :root {
+            --bg-light: #fff5f2;
+            --bg-white: #ffffff;
+            --accent: #ff6f61;
+            --accent-soft: #ffe1da;
+            --text-main: #1f2933;
+            --text-muted: #6b7280;
+            --border-soft: #e5e7eb;
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --max-width: 1100px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .page {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 16px 16px 40px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 20px;
+            margin-bottom: 16px;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 999px;
+            box-shadow: 0 4px 18px rgba(15,23,42,0.06);
+            position: sticky;
+            top: 10px;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .logo-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 20%, #ffb8a8, #ff6f61);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .logo-text-main {
+            font-size: 18px;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .lang-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            padding: 4px 10px;
+            font-size: 12px;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease-out;
+        }
+
+        .lang-btn span.flag {
+            font-size: 14px;
+        }
+
+        .lang-btn.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        section {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+            gap: 22px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            margin: 0 0 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            border-radius: 999px;
+            padding: 9px 18px;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid var(--border-soft);
+        }
+
+        .hero-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .hero-card {
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            background: linear-gradient(145deg, #fff5f2, #ffffff);
+            border: 1px solid #ffe1da;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hero-card-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .hero-card-row span.label {
+            color: var(--text-muted);
+        }
+
+        .hero-card-row span.value {
+            font-weight: 600;
+        }
+
+        .hero-pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .pill {
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px dashed #ffcdbf;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin: 0 0 8px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            margin: 0 0 16px;
+            color: var(--text-muted);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            padding: 12px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-soft);
+            background: #fff;
+            font-size: 13px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .card-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .price-row span.label {
+            color: var(--text-muted);
+        }
+
+        .price-row span.value {
+            font-weight: 600;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--bg-light);
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-right: 6px;
+        }
+
+        .list {
+            margin: 6px 0 0;
+            padding-left: 18px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .list li {
+            margin-bottom: 3px;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .step-number {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-content-title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        footer {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--bg-light);
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 820px) {
+            header {
+                border-radius: 16px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Warmherz Alltagshilfe</h1>
-    <p>Mehrsprachige Website wird hier erscheinen. Diese Datei служит шаблоном.</p>
+<div class="page">
+    <header>
+        <div class="logo">
+            <div class="logo-mark">W</div>
+            <div>
+                <div class="logo-text-main" data-i18n="brand_name">Warmherz Alltagshilfe</div>
+                <div class="logo-text-sub" data-i18n="brand_tagline">Mobile Unterstützung zu Hause</div>
+            </div>
+        </div>
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="de"><span class="flag">🇩🇪</span> DE</button>
+            <button class="lang-btn" data-lang="en"><span class="flag">🇬🇧</span> EN</button>
+            <button class="lang-btn" data-lang="ru"><span class="flag">🇷🇺</span> RU</button>
+            <button class="lang-btn" data-lang="uk"><span class="flag">🇺🇦</span> UA</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div>
+                <div class="hero-badge">
+                    <span>🤝</span>
+                    <span data-i18n="hero_badge">Unterstützung für Senioren & Menschen mit Einschränkungen</span>
+                </div>
+                <h1 data-i18n="hero_title">Zuverlässige Alltagshilfe und Betreuung bei Ihnen zu Hause in NRW</h1>
+                <p data-i18n="hero_text">
+                    Wir organisieren Betreuung, Haushaltsunterstützung und Begleitung im Alltag für Senioren,
+                    Menschen mit Behinderung, nach Operationen oder für Familien in Belastungssituationen.
+                </p>
+                <div class="hero-cta">
+                    <a href="tel:+491234567890" class="btn-primary">
+                        📞 <span data-i18n="hero_btn_call">Jetzt kostenlos anfragen</span>
+                    </a>
+                    <a href="mailto:info@example.com" class="btn-secondary">
+                        ✉️ <span data-i18n="hero_btn_mail">E-Mail senden</span>
+                    </a>
+                </div>
+                <div class="hero-meta" data-i18n="hero_meta">
+                    Ohne langfristige Bindung · Flexible Stunden · Abrechnung privat oder über Pflegekasse (mit Anerkennung)
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-row">
+                    <span class="label" data-i18n="hero_card_region_label">Region</span>
+                    <span class="value" data-i18n="hero_card_region_value">NRW: Köln, Düsseldorf, Essen, Dortmund, Bonn</span>
+                </div>
+                <div class="hero-card-row">
+                    <span class="label" data-i18n="hero_card_services_label">Leistungen</span>
+                    <span class="value" data-i18n="hero_card_services_value">Haushalt, Betreuung, Begleitung</span>
+                </div>
+                <div class="hero-card-row">
+                    <span class="label" data-i18n="hero_card_hours_label">Zeiten</span>
+                    <span class="value" data-i18n="hero_card_hours_value">Mo–Sa · 08:00–20:00</span>
+                </div>
+                <div class="hero-pill-list">
+                    <span class="pill" data-i18n="hero_pill_1">Haushaltshilfe</span>
+                    <span class="pill" data-i18n="hero_pill_2">Alltagsbegleitung</span>
+                    <span class="pill" data-i18n="hero_pill_3">Demenzbetreuung</span>
+                    <span class="pill" data-i18n="hero_pill_4">Begleitung zu Ärzten</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENTS -->
+        <section>
+            <h2 class="section-title" data-i18n="clients_title">Für wen sind unsere Leistungen gedacht?</h2>
+            <p class="section-subtitle" data-i18n="clients_subtitle">
+                Wir unterstützen nicht nur Senioren, sondern alle Menschen, die im Alltag Hilfe brauchen.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">👵</div>
+                        <div class="card-title" data-i18n="clients_1_title">Senioren</div>
+                    </div>
+                    <p data-i18n="clients_1_text">
+                        Alltagshilfe, Haushalt und soziale Betreuung für Menschen im höheren Alter – mit oder ohne Pflegegrad.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">♿</div>
+                        <div class="card-title" data-i18n="clients_2_title">Menschen mit Behinderung</div>
+                    </div>
+                    <p data-i18n="clients_2_text">
+                        Unterstützung im Alltag, Strukturierung des Tages, Begleitung außer Haus für Menschen mit körperlichen
+                        oder kognitiven Einschränkungen.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🧠</div>
+                        <div class="card-title" data-i18n="clients_3_title">Menschen mit Demenz</div>
+                    </div>
+                    <p data-i18n="clients_3_text">
+                        Ruhige, strukturierte Alltagsbegleitung, Aktivierung, Gespräche und Sicherheit für Menschen mit Demenz.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🏥</div>
+                        <div class="card-title" data-i18n="clients_4_title">Nach Operationen oder Krankheit</div>
+                    </div>
+                    <p data-i18n="clients_4_text">
+                        Temporäre Unterstützung im Haushalt, Einkäufe und Begleitung zu Ärzten nach Krankenhausaufenthalten.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <div class="card-title" data-i18n="clients_5_title">Menschen mit seelischer Belastung</div>
+                    </div>
+                    <p data-i18n="clients_5_text">
+                        Struktur im Alltag, gemeinsame Aktivitäten, Unterstützung bei Erledigungen für Menschen mit
+                        Depression oder Angststörung (keine Therapie).
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">👨‍👩‍👧</div>
+                        <div class="card-title" data-i18n="clients_6_title">Familien in Belastungssituationen</div>
+                    </div>
+                    <p data-i18n="clients_6_text">
+                        Haushaltshilfe und Entlastung, wenn in der Familie vorübergehend alles zu viel ist.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section>
+            <h2 class="section-title" data-i18n="services_title">Was wir konkret anbieten</h2>
+            <p class="section-subtitle" data-i18n="services_subtitle">
+                Nicht-medizinische Unterstützung zu Hause – genau dort, wo Sie sie brauchen.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🏠</div>
+                        <div class="card-title" data-i18n="services_1_title">Haushaltshilfe</div>
+                    </div>
+                    <p data-i18n="services_1_text">
+                        Leichte Reinigung, Staubsaugen, Wischen, Wäsche, Bügeln, Geschirrspülen, Betten machen, Müll entsorgen.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🛒</div>
+                        <div class="card-title" data-i18n="services_2_title">Einkäufe & Erledigungen</div>
+                    </div>
+                    <p data-i18n="services_2_text">
+                        Einkäufe mit oder ohne Kunden, Apothekengänge, Post, kleine Erledigungen im Alltag.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🍲</div>
+                        <div class="card-title" data-i18n="services_3_title">Unterstützung beim Essen</div>
+                    </div>
+                    <p data-i18n="services_3_text">
+                        Einfache Mahlzeiten zubereiten oder aufwärmen, Tisch decken, Küche wieder aufräumen.
+                        Kein Füttern von Patienten mit hohem Risiko.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🤗</div>
+                        <div class="card-title" data-i18n="services_4_title">Soziale Betreuung</div>
+                    </div>
+                    <p data-i18n="services_4_text">
+                        Gespräche, Spiele, Vorlesen, Mediennutzung, gemeinsame Spaziergänge – gegen Einsamkeit und Isolation.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📂</div>
+                        <div class="card-title" data-i18n="services_5_title">Alltagsorganisation</div>
+                    </div>
+                    <p data-i18n="services_5_text">
+                        Hilfe bei Briefen, Sortierung von Dokumenten, Erinnern an Termine und Medikamente
+                        (ohne medizinische Verantwortung).
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🚶‍♂️</div>
+                        <div class="card-title" data-i18n="services_6_title">Begleitung außer Haus</div>
+                    </div>
+                    <p data-i18n="services_6_text">
+                        Begleitung zu Ärzten, Behörden, Spaziergängen, Therapien – zu Fuß, mit ÖPNV oder Pkw nach Absprache.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section>
+            <h2 class="section-title" data-i18n="pricing_title">Preise & Abrechnung</h2>
+            <p class="section-subtitle" data-i18n="pricing_subtitle">
+                Transparente Stundensätze – privat oder über Pflegekasse (bei Anerkennung nach §45 SGB XI).
+            </p>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💶</div>
+                        <div class="card-title" data-i18n="pricing_private_title">Private Abrechnung</div>
+                    </div>
+                    <div class="price-row">
+                        <span class="label" data-i18n="pricing_private_household_label">Haushalt & Alltagshilfe</span>
+                        <span class="value" data-i18n="pricing_private_household_value">ab 30–35 € / Stunde</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="label" data-i18n="pricing_private_dementia_label">Demenzbetreuung</span>
+                        <span class="value" data-i18n="pricing_private_dementia_value">ab 35–40 € / Stunde</span>
+                    </div>
+                    <span class="tag" data-i18n="pricing_private_note">
+                        Mindestdauer pro Einsatz z. B. 2 Stunden · Keine versteckten Gebühren
+                    </span>
+                    <ul class="list">
+                        <li data-i18n="pricing_private_li1">Fahrtkosten können je nach Entfernung pauschal vereinbart werden.</li>
+                        <li data-i18n="pricing_private_li2">Reinigungsmittel und Lebensmittel stellt der Kunde.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🏥</div>
+                        <div class="card-title" data-i18n="pricing_insurance_title">Abrechnung mit Pflegekasse</div>
+                    </div>
+                    <p style="font-size:12px; margin:0 0 8px;" data-i18n="pricing_insurance_text">
+                        Nach Anerkennung als Anbieter nach §45 SGB XI können Betreuungs- und Entlastungsleistungen
+                        direkt mit der Pflegekasse abgerechnet werden.
+                    </p>
+                    <div class="price-row">
+                        <span class="label" data-i18n="pricing_insurance_hour_label">Vereinbarter Stundensatz</span>
+                        <span class="value" data-i18n="pricing_insurance_hour_value">ca. 35–45 € / Stunde</span>
+                    </div>
+                    <span class="tag" data-i18n="pricing_insurance_note1">Entlastungsbetrag 125 € / Monat</span>
+                    <span class="tag" data-i18n="pricing_insurance_note2">Zusätzliche Budgets je nach Pflegegrad</span>
+                    <ul class="list">
+                        <li data-i18n="pricing_insurance_li1">Wir unterstützen bei der Klärung der Ansprüche bei Ihrer Kasse.</li>
+                        <li data-i18n="pricing_insurance_li2">Vertrag und Stundensatz werden mit der Pflegekasse abgestimmt.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- RULES -->
+        <section>
+            <h2 class="section-title" data-i18n="rules_title">Wer zahlt was? Materialien & Einkäufe</h2>
+            <p class="section-subtitle" data-i18n="rules_subtitle">
+                Klare Regeln für eine transparente Zusammenarbeit zwischen Kunde, Betreuungskraft und Dienstleister.
+            </p>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🧴</div>
+                        <div class="card-title" data-i18n="rules_materials_title">Reinigungsmittel & Haushaltswaren</div>
+                    </div>
+                    <ul class="list">
+                        <li data-i18n="rules_materials_li1">
+                            Putzmittel, Schwämme, Müllbeutel, Handschuhe und sonstige Haushaltswaren stellt der Kunde.
+                        </li>
+                        <li data-i18n="rules_materials_li2">
+                            So vermeiden wir Allergien – der Kunde entscheidet, welche Produkte genutzt werden.
+                        </li>
+                        <li data-i18n="rules_materials_li3">
+                            Die Betreuungskraft bringt keine eigenen Reinigungsmittel mit (Ausnahme: nach Vereinbarung).
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🛍️</div>
+                        <div class="card-title" data-i18n="rules_shopping_title">Lebensmittel & Einkäufe</div>
+                    </div>
+                    <ul class="list">
+                        <li data-i18n="rules_shopping_li1">
+                            Lebensmittel, Medikamente und andere Einkäufe zahlt immer der Kunde – nie die Betreuungskraft.
+                        </li>
+                        <li data-i18n="rules_shopping_li2">
+                            Vor dem Einkauf erhält die Betreuungskraft Bargeld oder eine Karte bzw. es wird ein Budget vereinbart.
+                        </li>
+                        <li data-i18n="rules_shopping_li3">
+                            Nach dem Einkauf erhält der Kunde alle Kassenbons; Ausgaben werden dokumentiert.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS & CONTACT -->
+        <section>
+            <h2 class="section-title" data-i18n="process_title">So läuft die Zusammenarbeit ab</h2>
+            <p class="section-subtitle" data-i18n="process_subtitle">
+                In wenigen Schritten zur passenden Unterstützung im Alltag.
+            </p>
+            <div class="grid-2">
+                <div>
+                    <div class="steps">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div>
+                                <div class="step-content-title" data-i18n="process_step1_title">Unverbindliches Gespräch</div>
+                                <div style="font-size:12px; color:var(--text-muted);" data-i18n="process_step1_text">
+                                    Sie schildern Ihre Situation und Wünsche – telefonisch, per E-Mail oder vor Ort.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div>
+                                <div class="step-content-title" data-i18n="process_step2_title">Individuelles Angebot</div>
+                                <div style="font-size:12px; color:var(--text-muted);" data-i18n="process_step2_text">
+                                    Wir legen gemeinsam fest, welche Leistungen, wie oft und zu welchen Zeiten erbracht werden.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div>
+                                <div class="step-content-title" data-i18n="process_step3_title">Passende Betreuungskraft</div>
+                                <div style="font-size:12px; color:var(--text-muted);" data-i18n="process_step3_text">
+                                    Wir wählen eine passende Betreuungskraft aus und stellen sie Ihnen persönlich vor.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div>
+                                <div class="step-content-title" data-i18n="process_step4_title">Start der Zusammenarbeit</div>
+                                <div style="font-size:12px; color:var(--text-muted);" data-i18n="process_step4_text">
+                                    Die Einsätze starten – Abrechnung erfolgt nach Vereinbarung privat oder mit Pflegekasse.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin:0 0 8px; font-size:15px;" data-i18n="contact_title">Kontakt & Anfrage</h3>
+                    <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted);" data-i18n="contact_text">
+                        Schreiben Sie uns kurz, wer Unterstützung braucht und wobei. Wir melden uns zeitnah zurück.
+                    </p>
+                    <div class="contact-row">
+                        <div class="contact-item">
+                            📞 <a href="tel:+491234567890">+49 123 456 7890</a>
+                        </div>
+                        <div class="contact-item">
+                            ✉️ <a href="mailto:info@example.com">info@example.com</a>
+                        </div>
+                        <div class="contact-item">
+                            📍 <span data-i18n="contact_location">NRW, Deutschland</span>
+                        </div>
+                    </div>
+                    <p style="margin-top:12px; font-size:11px; color:var(--text-muted);" data-i18n="contact_note">
+                        Beratung möglich auf Deutsch, Englisch, Russisch und Ukrainisch.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span data-i18n="footer_text">
+            Dieses Angebot ersetzt keinen Pflegedienst und beinhaltet keine medizinischen Leistungen.
+        </span>
+    </footer>
+</div>
+
+<script>
+    const translations = {
+        en: {
+            brand_name: "Warmherz Alltagshilfe",
+            brand_tagline: "Warm-hearted support at home",
+
+            hero_badge: "Support for seniors and people with limitations",
+            hero_title: "Reliable everyday assistance and companionship at home in NRW",
+            hero_text: "We organise companionship, household help and everyday support for seniors, people with disabilities, after hospital stays and for families under pressure.",
+            hero_btn_call: "Request a free consultation",
+            hero_btn_mail: "Send an email",
+            hero_meta: "No long-term contracts · Flexible hours · Private payment or via care insurance (with approval)",
+
+            hero_card_region_label: "Region",
+            hero_card_region_value: "NRW: Cologne, Düsseldorf, Essen, Dortmund, Bonn",
+            hero_card_services_label: "Services",
+            hero_card_services_value: "Household, care, companionship",
+            hero_card_hours_label: "Hours",
+            hero_card_hours_value: "Mon–Sat · 08:00–20:00",
+
+            hero_pill_1: "Household help",
+            hero_pill_2: "Daily support",
+            hero_pill_3: "Dementia care",
+            hero_pill_4: "Escort to doctors",
+
+            clients_title: "Who are our services for?",
+            clients_subtitle: "We support not only seniors, but all people who need help in everyday life.",
+            clients_1_title: "Seniors",
+            clients_1_text: "Everyday support, household and social care for older people – with or without a care level.",
+            clients_2_title: "People with disabilities",
+            clients_2_text: "Support in everyday routines, structuring the day and going out together for people with physical or cognitive limitations.",
+            clients_3_title: "People with dementia",
+            clients_3_text: "Calm, structured daily companionship, activation, conversation and safety.",
+            clients_4_title: "After surgery or illness",
+            clients_4_text: "Temporary household help, shopping and escort to doctors after hospital stays.",
+            clients_5_title: "People under mental strain",
+            clients_5_text: "Daily structure, joint activities and support with errands for people with depression or anxiety (no therapy).",
+            clients_6_title: "Families under pressure",
+            clients_6_text: "Household help and relief when everything is too much for the family for a while.",
+
+            services_title: "What we offer",
+            services_subtitle: "Non-medical support at home – exactly where you need it.",
+            services_1_title: "Household help",
+            services_1_text: "Light cleaning, vacuuming, mopping, laundry, ironing, dishwashing, making beds, taking out rubbish.",
+            services_2_title: "Shopping & errands",
+            services_2_text: "Shopping with or without the client, pharmacy runs, post office and small everyday errands.",
+            services_3_title: "Meal support",
+            services_3_text: "Preparing or warming up simple meals, setting the table, tidying the kitchen afterwards. No feeding of high-risk clients.",
+            services_4_title: "Social companionship",
+            services_4_text: "Conversation, games, reading, media use, walks together – against loneliness and isolation.",
+            services_5_title: "Everyday organisation",
+            services_5_text: "Help with letters, sorting documents, reminders of appointments and medication (without medical responsibility).",
+            services_6_title: "Accompaniment outside home",
+            services_6_text: "Escort to doctors, authorities, walks and therapies – on foot, by public transport or by car as agreed.",
+
+            pricing_title: "Pricing & billing",
+            pricing_subtitle: "Transparent hourly rates – private or via care insurance (with approval under §45 SGB XI).",
+            pricing_private_title: "Private payment",
+            pricing_private_household_label: "Household & everyday help",
+            pricing_private_household_value: "from 30–35 € / hour",
+            pricing_private_dementia_label: "Dementia support",
+            pricing_private_dementia_value: "from 35–40 € / hour",
+            pricing_private_note: "Minimum visit duration e.g. 2 hours · No hidden fees",
+            pricing_private_li1: "Travel costs can be agreed as a flat rate depending on distance.",
+            pricing_private_li2: "Cleaning products and groceries are provided by the client.",
+
+            pricing_insurance_title: "Billing via care insurance",
+            pricing_insurance_text: "After approval as a provider under §45 SGB XI, support and relief services can be billed directly to the care insurance.",
+            pricing_insurance_hour_label: "Agreed hourly rate",
+            pricing_insurance_hour_value: "approx. 35–45 € / hour",
+            pricing_insurance_note1: "Relief amount 125 € / month",
+            pricing_insurance_note2: "Additional budgets depending on care level",
+            pricing_insurance_li1: "We help clarify your entitlements with your insurance.",
+            pricing_insurance_li2: "Contract and hourly rate are agreed with the care insurance.",
+
+            rules_title: "Who pays what? Materials & shopping",
+            rules_subtitle: "Clear rules for transparent cooperation between client, care worker and provider.",
+            rules_materials_title: "Cleaning products & household items",
+            rules_materials_li1: "Cleaning agents, sponges, bin bags, gloves and other household items are provided by the client.",
+            rules_materials_li2: "This avoids allergies – the client decides which products are used.",
+            rules_materials_li3: "The care worker does not bring their own cleaning products (except if agreed).",
+            rules_shopping_title: "Groceries & shopping",
+            rules_shopping_li1: "Groceries, medication and other purchases are always paid by the client – never by the care worker.",
+            rules_shopping_li2: "Before shopping, the care worker receives cash or a card, or a budget is agreed.",
+            rules_shopping_li3: "After shopping, the client receives all receipts; expenses are documented.",
+
+            process_title: "How it works",
+            process_subtitle: "Just a few steps to the right support in everyday life.",
+            process_step1_title: "Initial conversation",
+            process_step1_text: "You describe your situation and needs – by phone, e-mail or in person.",
+            process_step2_title: "Individual offer",
+            process_step2_text: "Together we define which services are provided, how often and at what times.",
+            process_step3_title: "Matching care worker",
+            process_step3_text: "We select a suitable care worker and introduce them personally.",
+            process_step4_title: "Start of cooperation",
+            process_step4_text: "Visits start – billing is done as agreed, privately or via care insurance.",
+
+            contact_title: "Contact & enquiry",
+            contact_text: "Write briefly who needs support and with what. We will get back to you promptly.",
+            contact_location: "NRW, Germany",
+            contact_note: "Advice available in German, English, Russian and Ukrainian.",
+
+            footer_text: "This service does not replace a nursing service and does not include medical treatments."
+        },
+
+        ru: {
+            brand_name: "Warmherz Alltagshilfe",
+            brand_tagline: "Тёплая поддержка на дому",
+
+            hero_badge: "Поддержка для пожилых и людей с ограничениями",
+            hero_title: "Надёжная помощь по дому и сопровождение на дому в земле NRW",
+            hero_text: "Мы организуем сопровождение, помощь по хозяйству и поддержку в быту для пожилых людей, людей с инвалидностью, после операций, а также для семей в сложных ситуациях.",
+            hero_btn_call: "Бесплатная консультация",
+            hero_btn_mail: "Написать на e-mail",
+            hero_meta: "Без долгосрочных контрактов · Гибкий график · Оплата частная или через Pflegekasse (при наличии Anerkennung)",
+
+            hero_card_region_label: "Регион",
+            hero_card_region_value: "NRW: Кёльн, Дюссельдорф, Эссен, Дортмунд, Бонн",
+            hero_card_services_label: "Услуги",
+            hero_card_services_value: "Бытовая помощь, сопровождение, общение",
+            hero_card_hours_label: "Время работы",
+            hero_card_hours_value: "Пн–Сб · 08:00–20:00",
+
+            hero_pill_1: "Помощь по дому",
+            hero_pill_2: "Поддержка в быту",
+            hero_pill_3: "Поддержка при деменции",
+            hero_pill_4: "Сопровождение к врачам",
+
+            clients_title: "Кому мы помогаем?",
+            clients_subtitle: "Мы поддерживаем не только пожилых, но и всех, кому трудно справляться с бытом самостоятельно.",
+            clients_1_title: "Пожилые люди",
+            clients_1_text: "Помощь по дому, бытовая поддержка и общение для людей пожилого возраста – с Pflegegrad или без.",
+            clients_2_title: "Люди с инвалидностью",
+            clients_2_text: "Поддержка в повседневной жизни, структурирование дня и сопровождение для людей с физическими или когнитивными ограничениями.",
+            clients_3_title: "Люди с деменцией",
+            clients_3_text: "Спокойное, структурированное сопровождение, активизация, беседы и ощущение безопасности.",
+            clients_4_title: "После операций и болезней",
+            clients_4_text: "Временная помощь по дому, покупки и сопровождение к врачам после выписки из клиники.",
+            clients_5_title: "Люди с эмоциональной нагрузкой",
+            clients_5_text: "Структура дня, совместные занятия и помощь в делах для людей с депрессией или тревожными состояниями (это не терапия).",
+            clients_6_title: "Семьи в перегрузке",
+            clients_6_text: "Бытовая помощь и разгрузка, когда в семье временно очень сложно.",
+
+            services_title: "Что мы предлагаем",
+            services_subtitle: "Немедицинская помощь на дому – там, где она действительно нужна.",
+            services_1_title: "Помощь по дому",
+            services_1_text: "Лёгкая уборка, пылесос, мытьё пола, стирка, глажка, посуда, смена постельного белья, вынос мусора.",
+            services_2_title: "Покупки и поручения",
+            services_2_text: "Покупки с клиентом или вместо него, аптека, почта и другие небольшие дела.",
+            services_3_title: "Поддержка в приготовлении еды",
+            services_3_text: "Приготовление простой еды или разогрев, сервировка стола, порядок на кухне. Без кормления пациентов с высоким риском.",
+            services_4_title: "Социальное общение",
+            services_4_text: "Беседы, игры, чтение, прогулки и совместный просмотр фильмов – против одиночества и изоляции.",
+            services_5_title: "Организация быта",
+            services_5_text: "Помощь с письмами, сортировка документов, напоминание о приёмах и лекарствах (без медответственности).",
+            services_6_title: "Сопровождение вне дома",
+            services_6_text: "Сопровождение к врачам, в учреждения, на прогулки или процедуры – пешком, на транспорте или на машине по договорённости.",
+
+            pricing_title: "Тарифы и оплата",
+            pricing_subtitle: "Прозрачная почасовая оплата – частная или через Pflegekasse (при наличии Anerkennung по §45 SGB XI).",
+            pricing_private_title: "Частная оплата",
+            pricing_private_household_label: "Помощь по дому и в быту",
+            pricing_private_household_value: "от 30–35 € / час",
+            pricing_private_dementia_label: "Поддержка при деменции",
+            pricing_private_dementia_value: "от 35–40 € / час",
+            pricing_private_note: "Минимальная длительность визита, например 2 часа · Без скрытых доплат",
+            pricing_private_li1: "Расходы на дорогу могут оговариваться отдельно как фиксированная сумма.",
+            pricing_private_li2: "Бытовая химия и продукты всегда за счёт клиента.",
+
+            pricing_insurance_title: "Оплата через Pflegekasse",
+            pricing_insurance_text: "После получения Anerkennung по §45 SGB XI услуги по уходу и разгрузке могут оплачиваться напрямую Pflegekasse.",
+            pricing_insurance_hour_label: "Договорной часовой тариф",
+            pricing_insurance_hour_value: "примерно 35–45 € / час",
+            pricing_insurance_note1: "Entlastungsbetrag 125 € в месяц",
+            pricing_insurance_note2: "Дополнительные бюджеты зависят от Pflegegrad",
+            pricing_insurance_li1: "Мы помогаем разобраться, какие выплаты положены от вашей Pflegekasse.",
+            pricing_insurance_li2: "Договор и часовая ставка согласовываются с Pflegekasse.",
+
+            rules_title: "Кто за что платит? Химия и покупки",
+            rules_subtitle: "Понятные правила для прозрачного взаимодействия клиента, помощника и фирмы.",
+            rules_materials_title: "Бытовая химия и расходные материалы",
+            rules_materials_li1: "Моющие средства, тряпки, мешки для мусора, перчатки и другие средства предоставляет клиент.",
+            rules_materials_li2: "Так мы избегаем аллергий – клиент сам выбирает, какими продуктами пользоваться.",
+            rules_materials_li3: "Исполнитель не приносит свою бытовую химию (кроме заранее оговорённых случаев).",
+            rules_shopping_title: "Продукты и покупки",
+            rules_shopping_li1: "Продукты, лекарства и другие покупки всегда оплачивает клиент – не исполнитель.",
+            rules_shopping_li2: "Перед походом в магазин клиент выдаёт наличные, карту или заранее оговорённый бюджет.",
+            rules_shopping_li3: "После покупки клиент получает все чеки, расходы фиксируются.",
+
+            process_title: "Как мы работаем",
+            process_subtitle: "Всего несколько шагов до нужной вам помощи.",
+            process_step1_title: "Первичный разговор",
+            process_step1_text: "Вы рассказываете о своей ситуации и запросе – по телефону, e-mail или лично.",
+            process_step2_title: "Индивидуальное предложение",
+            process_step2_text: "Мы вместе определяем, какие услуги, как часто и в какое время будут оказываться.",
+            process_step3_title: "Подбор помощника",
+            process_step3_text: "Мы подбираем подходящую помощницу и знакомим вас.",
+            process_step4_title: "Начало работы",
+            process_step4_text: "Начинаются визиты – оплата по договорённости: частная или через Pflegekasse.",
+
+            contact_title: "Контакты и заявка",
+            contact_text: "Напишите, кому нужна помощь и в чём именно. Мы свяжемся с вами в ближайшее время.",
+            contact_location: "NRW, Германия",
+            contact_note: "Консультации возможны на немецком, английском, русском и украинском.",
+
+            footer_text: "Данный сервис не заменяет Pflegedienst и не включает медицинские услуги."
+        },
+
+        uk: {
+            brand_name: "Warmherz Alltagshilfe",
+            brand_tagline: "Тепла підтримка вдома",
+
+            hero_badge: "Підтримка для літніх людей та осіб з обмеженнями",
+            hero_title: "Надійна допомога по дому та супровід вдома в землі NRW",
+            hero_text: "Ми організовуємо супровід, допомогу по господарству та підтримку в побуті для літніх людей, осіб з інвалідністю, після операцій, а також для сімей у складних життєвих ситуаціях.",
+            hero_btn_call: "Безкоштовна консультація",
+            hero_btn_mail: "Написати на e-mail",
+            hero_meta: "Без довгострокових контрактів · Гнучкий графік · Оплата приватно або через Pflegekasse (за наявності Anerkennung)",
+
+            hero_card_region_label: "Регіон",
+            hero_card_region_value: "NRW: Кельн, Дюссельдорф, Ессен, Дортмунд, Бонн",
+            hero_card_services_label: "Послуги",
+            hero_card_services_value: "Побутова допомога, супровід, спілкування",
+            hero_card_hours_label: "Години роботи",
+            hero_card_hours_value: "Пн–Сб · 08:00–20:00",
+
+            hero_pill_1: "Допомога по дому",
+            hero_pill_2: "Підтримка у побуті",
+            hero_pill_3: "Підтримка при деменції",
+            hero_pill_4: "Супровід до лікарів",
+
+            clients_title: "Кому ми допомагаємо?",
+            clients_subtitle: "Ми підтримуємо не лише літніх людей, а всіх, кому важко самостійно справлятися з побутом.",
+            clients_1_title: "Літні люди",
+            clients_1_text: "Допомога по дому, побутова підтримка та спілкування для людей поважного віку – з Pflegegrad або без.",
+            clients_2_title: "Особи з інвалідністю",
+            clients_2_text: "Підтримка в повсякденному житті, структурування дня та супровід для людей з фізичними чи когнітивними обмеженнями.",
+            clients_3_title: "Особи з деменцією",
+            clients_3_text: "Спокійний, структурований супровід, активізація, розмови та відчуття безпеки.",
+            clients_4_title: "Після операцій чи хвороб",
+            clients_4_text: "Тимчасова допомога по господарству, покупки та супровід до лікарів після виписки з лікарні.",
+            clients_5_title: "Люди з емоційним навантаженням",
+            clients_5_text: "Структура дня, спільні заняття та допомога в справах для людей із депресією або тривожністю (це не терапія).",
+            clients_6_title: "Сім'ї в перевантаженні",
+            clients_6_text: "Побутова допомога та розвантаження, коли в сім'ї тимчасово дуже важко.",
+
+            services_title: "Що ми пропонуємо",
+            services_subtitle: "Немедична допомога вдома – там, де вона справді потрібна.",
+            services_1_title: "Допомога по дому",
+            services_1_text: "Легке прибирання, пилосос, миття підлоги, прання, прасування, посуд, зміна постільної білизни, винос сміття.",
+            services_2_title: "Покупки та доручення",
+            services_2_text: "Покупки з клієнтом або замість нього, аптека, пошта та інші невеликі справи.",
+            services_3_title: "Підтримка в приготуванні їжі",
+            services_3_text: "Приготування простої їжі або розігрів, сервірування столу, порядок на кухні. Без годування пацієнтів з високим ризиком.",
+            services_4_title: "Соціальне спілкування",
+            services_4_text: "Бесіди, ігри, читання, прогулянки та спільний перегляд фільмів – проти самотності та ізоляції.",
+            services_5_title: "Організація побуту",
+            services_5_text: "Допомога з листами, сортування документів, нагадування про прийоми та ліки (без медичної відповідальності).",
+            services_6_title: "Супровід поза домом",
+            services_6_text: "Супровід до лікарів, установ, на прогулянки чи процедури – пішки, транспортом або автомобілем за домовленістю.",
+
+            pricing_title: "Тарифи та оплата",
+            pricing_subtitle: "Прозора погодинна оплата – приватно або через Pflegekasse (за наявності Anerkennung за §45 SGB XI).",
+            pricing_private_title: "Приватна оплата",
+            pricing_private_household_label: "Допомога по дому та в побуті",
+            pricing_private_household_value: "від 30–35 € / година",
+            pricing_private_dementia_label: "Підтримка при деменції",
+            pricing_private_dementia_value: "від 35–40 € / година",
+            pricing_private_note: "Мінімальна тривалість візиту, наприклад 2 години · Без прихованих доплат",
+            pricing_private_li1: "Витрати на дорогу можуть узгоджуватися окремо у вигляді фіксованої суми.",
+            pricing_private_li2: "Побутова хімія та продукти завжди за рахунок клієнта.",
+
+            pricing_insurance_title: "Оплата через Pflegekasse",
+            pricing_insurance_text: "Після отримання Anerkennung за §45 SGB XI послуги з догляду та розвантаження можуть оплачуватися безпосередньо Pflegekasse.",
+            pricing_insurance_hour_label: "Домовлений погодинний тариф",
+            pricing_insurance_hour_value: "близько 35–45 € / година",
+            pricing_insurance_note1: "Entlastungsbetrag 125 € на місяць",
+            pricing_insurance_note2: "Додаткові бюджети залежать від Pflegegrad",
+            pricing_insurance_li1: "Ми допомагаємо розібратися, які виплати вам належать від Pflegekasse.",
+            pricing_insurance_li2: "Договір і погодинна ставка узгоджуються з Pflegekasse.",
+
+            rules_title: "Хто за що платить? Хімія та покупки",
+            rules_subtitle: "Зрозумілі правила для прозорої взаємодії клієнта, помічника та компанії.",
+            rules_materials_title: "Побутова хімія та витратні матеріали",
+            rules_materials_li1: "Мийні засоби, ганчірки, пакети для сміття, рукавички та інші засоби надає клієнт.",
+            rules_materials_li2: "Так ми уникаємо алергій – клієнт сам обирає, якими продуктами користуватися.",
+            rules_materials_li3: "Виконавець не приносить свою побутову хімію (крім попередньо узгоджених випадків).",
+            rules_shopping_title: "Продукти та покупки",
+            rules_shopping_li1: "Продукти, ліки та інші покупки завжди оплачує клієнт – не виконавець.",
+            rules_shopping_li2: "Перед походом до магазину клієнт видає готівку, картку або узгоджений бюджет.",
+            rules_shopping_li3: "Після покупки клієнт отримує всі чеки, витрати фіксуються.",
+
+            process_title: "Як ми працюємо",
+            process_subtitle: "Лише кілька кроків до потрібної вам допомоги.",
+            process_step1_title: "Початкова розмова",
+            process_step1_text: "Ви розповідаєте про свою ситуацію та запит – телефоном, e-mail або особисто.",
+            process_step2_title: "Індивідуальна пропозиція",
+            process_step2_text: "Ми разом визначаємо, які послуги, як часто та в який час будуть надаватися.",
+            process_step3_title: "Підбір помічника",
+            process_step3_text: "Ми підбираємо відповідного помічника та знайомимо вас.",
+            process_step4_title: "Початок співпраці",
+            process_step4_text: "Починаються візити – оплата за домовленістю: приватно або через Pflegekasse.",
+
+            contact_title: "Контакти та заявка",
+            contact_text: "Напишіть, кому потрібна допомога і в чому саме. Ми зв'яжемося з вами найближчим часом.",
+            contact_location: "NRW, Німеччина",
+            contact_note: "Консультації можливі німецькою, англійською, російською та українською.",
+
+            footer_text: "Цей сервіс не замінює Pflegedienst і не включає медичні послуги."
+        }
+    };
+
+    function setLanguage(lang) {
+        const dict = translations[lang];
+        document.documentElement.lang = (lang === "uk" ? "uk" : lang);
+
+        if (dict) {
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const lang = btn.getAttribute("data-lang");
+            setLanguage(lang);
+        });
+    });
+
+    // стартуем с немецкого (текст уже на странице)
+    setLanguage("de");
+</script>
 </body>
 </html>
